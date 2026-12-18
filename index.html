@@ -5,25 +5,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Portfolio | Sang Yeop Lee</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <style>
-        /* font and smooth scroll */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono&display=swap');
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #000;
-            /* black background */
-            color: #fff;
-            /* white text */
-        }
-
-        code,
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-    </style>
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="./">
@@ -33,199 +14,350 @@
 
     <link rel="icon" href="./favicon.jpg" type="image/jpeg">
     <link rel="apple-touch-icon" href="./favicon.jpg">
+
+    <!-- English: JetBrains Mono / Korean: D2Coding (JetBrains Mono has no Hangul, so Korean falls through to D2Coding) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/joungkyun/font-d2coding@1.3.2/d2coding.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- pick language before first paint: saved choice > browser language -->
+    <script>
+        (function () {
+            var lang = null;
+            try { lang = localStorage.getItem('lang'); } catch (e) { }
+            if (lang !== 'ko' && lang !== 'en') {
+                lang = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+            }
+            document.documentElement.lang = lang;
+        })();
+    </script>
 </head>
 
+<!--
+    Bilingual text: <span class="en">...</span><span class="ko">...</span>
+    Only the one matching <html lang> is shown.
+-->
 
-<body class="max-w-4xl mx-auto px-6 py-12 antialiased">
-
-    <header class="mb-16 border-b border-gray-700 pb-8 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-white">
-            Hello, I'm Sang Yeop Lee
-        </h1>
-        <p class="mt-4 text-gray-400 text-lg">Software Engineer | tkdduq1219@google.com</p>
-    </header>
-
-    <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6 flex items-center">
-            <span class="w-1 h-7 bg-white mr-3 rounded-full"></span>
-            About me
-        </h2>
-        <div class="space-y-3" id="aboutCards">
-            <!-- always visible cards -->
-            <!-- if new career added, add new div here and add below ' class = "mt-4" ' and edit period-->
-            <div class="p-6 bg-gray-900/50 rounded-2xl border border-gray-700 text-gray-300">
-                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Experience</h3>
-                <div>
-                    <p class="text-lg">Software Engineer at <span class="text-white font-bold">Soulphos Corp.</span></p>
-                    <p class="text-sm text-gray-400">Seong-su (Seoul), 2026.3 ~ Present</p>
+<body>
+    <main class="container">
+        <!-- the whole page is one terminal window -->
+        <div class="term">
+            <div class="term-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="term-title">sangyeop@potass5ium: ~/portfolio</span>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" data-lang="ko">KO</button>
+                    <button type="button" data-lang="en">EN</button>
                 </div>
             </div>
 
-            <div class="p-6 bg-gray-900/50 rounded-2xl border border-gray-700 text-gray-300">
-                <div>
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Education</h3>
-                    <p class="text-lg">B.S. in <span class="text-white font-bold">Computer Engineering</span></p>
-                    <p class="text-sm text-gray-400">Kangwon National University (Chuncheon), 2020.3 ~ 2026.2</p>
-                </div>
+            <div class="term-body">
 
-                <!-- high school details hidden inside Education card -->
-                <div id="highschoolInfo" class="mt-4 hidden">
-                    <p class="text-lg">Gangneung Myeongryun High School</p>
-                    <p class="text-sm text-gray-400">Gangneung, 2017.3 ~ 2020.2</p>
-                </div>
-            </div>
+                <!-- ===== Header ===== -->
+                <header class="hero">
+                    <p class="line"><span class="prompt">sangyeop@potass5ium</span>:<span class="path">~</span>$ whoami</p>
+                    <h1 class="hero-name"><span id="typed" data-en="Sang Yeop Lee" data-ko="이상엽"></span><span class="cursor"></span></h1>
+                    <p class="muted"><span class="en">Software Engineer</span><span class="ko">소프트웨어 엔지니어</span></p>
+                    <div class="hero-links">
+                        <span class="plain">tkdduq1219@gmail.com</span>
+                        <span class="sep">|</span>
+                        <a href="https://github.com/Potass5ium" target="_blank" rel="noopener noreferrer">github.com/Potass5ium</a>
+                    </div>
+                </header>
 
-            <!-- hidden container for the extra details -->
-            <div id="extraInfo" class="space-y-3 hidden">
-                <div class="p-6 bg-gray-900/50 rounded-2xl border border-gray-700 text-gray-300">
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Military</h3>
-                    <p class="text-lg"><span class="text-white font-bold">Completed</span> in Army</p>
-                    <p class="text-sm text-gray-400">2021.4 ~ 2022.10</p>
-                </div>
-                <div class="p-6 bg-gray-900/50 rounded-2xl border border-gray-700 text-gray-300">
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Born in</h3>
-                    <p class="text-lg"><span class="text-white font-bold">2001.12.19</span></p>
-                </div>
+                <!-- ===== About me (open on first view) ===== -->
+                <section id="about">
+                    <h2 class="cmd" tabindex="0" role="button" aria-expanded="false"><span class="ps">$</span> <span class="cmd-text" data-cmd="cat about.md">cat about.md</span></h2>
+                    <div class="out">
+                        <div class="stack">
+                            <!-- if new career added, add new block inside this card -->
+                            <article class="card">
+                                <h3 class="label"><span class="en"># Experience</span><span class="ko"># 경력</span></h3>
+                                <p class="item">
+                                    <span class="en">Software Engineer at <strong>Soulphos Corp.</strong></span>
+                                    <span class="ko"><strong>솔포스(주)</strong> 소프트웨어 엔지니어</span>
+                                </p>
+                                <p class="sub">
+                                    <span class="en">Chuncheon, Gangwon (relocated from Seong-su, Seoul), 2026.3 ~ Present</span>
+                                    <span class="ko">강원 춘천 (서울 성수에서 이전), 2026.3 ~ 현재</span>
+                                </p>
+                                <ul class="duties">
+                                    <li>
+                                        <span class="en">Sole full-stack developer of <strong>DeepSpec</strong>: planning, design, development, deployment and operation</span>
+                                        <span class="ko"><strong>DeepSpec</strong> 풀스택 개발 전담 (기획, 설계, 개발, 배포, 운영)</span>
+                                    </li>
+                                </ul>
+                                <p class="item mt">
+                                    <span class="en">Intern at <strong>Soulphos Corp.</strong></span>
+                                    <span class="ko"><strong>솔포스(주)</strong> 인턴</span>
+                                </p>
+                                <p class="sub">
+                                    <span class="en">Seong-su, Seoul, 2025.12 ~ 2026.2</span>
+                                    <span class="ko">서울 성수, 2025.12 ~ 2026.2</span>
+                                </p>
+                                <ul class="duties">
+                                    <li>
+                                        <span class="en"><strong>RS</strong>: internal project (discontinued)</span>
+                                        <span class="ko"><strong>RS</strong> 사내 프로젝트 (중단)</span>
+                                    </li>
+                                </ul>
+                            </article>
+
+                            <article class="card">
+                                <h3 class="label"><span class="en"># Education</span><span class="ko"># 학력</span></h3>
+                                <p class="item">
+                                    <span class="en">B.S. in <strong>Computer Engineering</strong></span>
+                                    <span class="ko"><strong>컴퓨터공학</strong> 학사</span>
+                                </p>
+                                <p class="sub">
+                                    <span class="en">Kangwon National University (Chuncheon), 2020.3 ~ 2026.2</span>
+                                    <span class="ko">강원대학교 (춘천), 2020.3 ~ 2026.2</span>
+                                </p>
+                                <!-- high school details hidden inside Education card -->
+                                <div id="highschoolInfo" class="extra hidden">
+                                    <p class="item">
+                                        <span class="en">Gangneung Myeongryun High School</span>
+                                        <span class="ko">강릉명륜고등학교</span>
+                                    </p>
+                                    <p class="sub">
+                                        <span class="en">Gangneung, 2017.3 ~ 2020.2</span>
+                                        <span class="ko">강릉, 2017.3 ~ 2020.2</span>
+                                    </p>
+                                </div>
+                            </article>
+
+                            <!-- hidden extra details -->
+                            <div id="extraInfo" class="stack hidden">
+                                <article class="card">
+                                    <h3 class="label"><span class="en"># Military</span><span class="ko"># 병역</span></h3>
+                                    <p class="item">
+                                        <span class="en"><strong>Completed</strong> in Army</span>
+                                        <span class="ko">육군 <strong>만기 전역</strong></span>
+                                    </p>
+                                    <p class="sub">2021.4 ~ 2022.10</p>
+                                </article>
+                                <article class="card">
+                                    <h3 class="label"><span class="en"># Born in</span><span class="ko"># 생년월일</span></h3>
+                                    <p class="item"><strong>2001.12.19</strong></p>
+                                </article>
+                            </div>
+                        </div>
+                        <button id="aboutToggle" class="btn" type="button">--more</button>
+                    </div>
+                </section>
+
+                <!-- ===== Awards ===== -->
+                <section id="awards">
+                    <h2 class="cmd" tabindex="0" role="button" aria-expanded="false"><span class="ps">$</span> <span class="cmd-text" data-cmd="cat awards.md">cat awards.md</span></h2>
+                    <div class="out">
+                        <div class="stack">
+                            <article class="card">
+                                <h3 class="label">
+                                    <span class="en"># Company (led platform development, DeepSpec)</span>
+                                    <span class="ko"># 회사 수상 (플랫폼 개발 주도, DeepSpec)</span>
+                                </h3>
+                                <p class="item">
+                                    <span class="en"><strong class="has-tip" data-tip="제21회 한국일보 디지털 이노베이션 대상">21st Hankook Ilbo Digital Innovation Awards</strong> &mdash; Grand Prize</span>
+                                    <span class="ko"><strong class="has-tip" data-tip="21st Hankook Ilbo Digital Innovation Awards">제21회 한국일보 디지털 이노베이션 대상</strong></span>
+                                </p>
+                                <p class="item mt">
+                                    <span class="en"><strong class="has-tip" data-tip="한림대학교 스테이션 C 데모데이 우수상, ICT 융합 분야">Hallym Univ. Station C Demo Day</strong> &mdash; Excellence Award, ICT Convergence</span>
+                                    <span class="ko"><strong class="has-tip" data-tip="Hallym Univ. Station C Demo Day, Excellence Award">한림대학교 스테이션 C 데모데이</strong> &mdash; 우수상, ICT 융합 분야</span>
+                                </p>
+                            </article>
+
+                            <article class="card">
+                                <h3 class="label"><span class="en"># University</span><span class="ko"># 대학</span></h3>
+                                <p class="item">
+                                    <span class="en"><strong class="has-tip" data-tip="인기상">Popularity Award</strong></span>
+                                    <span class="ko"><strong class="has-tip" data-tip="Popularity Award">인기상</strong></span>
+                                </p>
+                                <p class="sub">
+                                    <span class="en"><span class="has-tip" data-tip="2025 SW중심대학 우수작품경진대회">2025 SW-Centered University Excellence Project Competition</span></span>
+                                    <span class="ko"><span class="has-tip" data-tip="2025 SW Center University Excellence Project Competition">2025 SW중심대학 우수작품경진대회</span></span>
+                                </p>
+                                <p class="sub">
+                                    <a href="https://github.com/knupp7/backend-ai-interview" target="_blank" rel="noopener noreferrer">Duri-Intern</a>,
+                                    <span class="en">AI interview simulator</span><span class="ko">AI 면접 시뮬레이터</span>
+                                </p>
+                                <p class="cert-wrap">
+                                    <span id="certLink" class="link-like"><span class="en">view certificate</span><span class="ko">상장 보기</span></span>
+                                    <span id="thumbnailPopup" class="thumb hidden">
+                                        <img src="certificate.jpg" alt="Certificate Thumbnail">
+                                    </span>
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Skills ===== -->
+                <section id="skills">
+                    <h2 class="cmd" tabindex="0" role="button" aria-expanded="false"><span class="ps">$</span> <span class="cmd-text" data-cmd="cat skills.json">cat skills.json</span></h2>
+                    <div class="out">
+                        <!-- 1 group = 1 .skill-row; add a <span class="tag"> to add a skill -->
+                        <article class="card skills">
+                            <div class="skill-row">
+                                <span class="key">"languages"</span>
+                                <div class="tags">
+                                    <span class="tag">Python</span><span class="tag">C++</span><span class="tag">JavaScript</span><span class="tag">C#</span><span class="tag">Kotlin</span><span class="tag">Go</span>
+                                </div>
+                            </div>
+                            <div class="skill-row">
+                                <span class="key">"frontend"</span>
+                                <div class="tags">
+                                    <span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">React Router</span><span class="tag">Tailwind CSS</span><span class="tag">Chart.js</span>
+                                </div>
+                            </div>
+                            <div class="skill-row">
+                                <span class="key">"backend"</span>
+                                <div class="tags">
+                                    <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Prisma</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span><span class="tag">Web Push</span>
+                                </div>
+                            </div>
+                            <div class="skill-row">
+                                <span class="key">"desktop_mobile"</span>
+                                <div class="tags">
+                                    <span class="tag">Windows Service</span><span class="tag">PyInstaller</span><span class="tag">MSI</span><span class="tag">Android</span>
+                                </div>
+                            </div>
+                            <div class="skill-row">
+                                <span class="key">"robotics_ai"</span>
+                                <div class="tags">
+                                    <span class="tag">ROS 2</span><span class="tag">MQTT</span><span class="tag">Mosquitto</span><span class="tag">YOLO</span><span class="tag">PyTorch</span><span class="tag">Unity</span>
+                                </div>
+                            </div>
+                            <div class="skill-row">
+                                <span class="key">"infra"</span>
+                                <div class="tags">
+                                    <span class="tag">Ubuntu</span><span class="tag">Nginx</span><span class="tag">PM2</span><span class="tag">Caddy</span><span class="tag">Tailscale</span><span class="tag">Git</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- ===== Projects ===== -->
+                <section id="projects">
+                    <h2 class="cmd" tabindex="0" role="button" aria-expanded="false"><span class="ps">$</span> <span class="cmd-text" data-cmd="ls -l projects/">ls -l projects/</span></h2>
+                    <div class="out">
+                        <div class="grid">
+
+                            <!-- featured work project: full width -->
+                            <article class="card project wide">
+                                <div class="proj-head">
+                                    <h3 class="proj-name">DeepSpec</h3>
+                                    <span class="badge">work</span>
+                                </div>
+                                <p class="sub">
+                                    <span class="en">Hardware performance diagnosis &amp; certification platform<br>Soulphos Corp., ~ Present</span>
+                                    <span class="ko">하드웨어 성능 진단 및 인증 플랫폼<br>솔포스(주), ~ 현재</span>
+                                </p>
+                                <p class="role">
+                                    <span class="en">Sole full-stack developer (planning, design, development, deployment, operation)</span>
+                                    <span class="ko">풀스택 개발 전담 (기획, 설계, 개발, 배포, 운영)</span>
+                                </p>
+                                <p class="desc">
+                                    <span class="en">Measures PC and robot hardware performance and issues tamper-verifiable certificates. Piloted with a university community.</span>
+                                    <span class="ko">PC와 로봇의 하드웨어 성능을 자동 측정하고, 위변조 검증이 가능한 성적서를 발급하는 플랫폼. 대학 커뮤니티 파일럿 운영.</span>
+                                </p>
+
+                                <ul class="highlights en">
+                                    <li><b>Full-stack platform</b> &mdash; React, Node.js/Express, MySQL; from schema design to deployment.</li>
+                                    <li><b>Tamper-proof certificates</b> &mdash; auto 6-level grading, HMAC signatures, QR verification.</li>
+                                    <li><b>Measurement agents</b> &mdash; Windows service (C++/Python, MSI) and an ARM port for ROS 2 robots with MQTT telemetry.</li>
+                                    <li><b>Results</b> &mdash; API response 1.4 s &rarr; tens of ms; YOLO load test showed control latency held at ~120 ms.</li>
+                                </ul>
+                                <ul class="highlights ko">
+                                    <li><b>풀스택 플랫폼</b> &mdash; React, Node.js/Express, MySQL. 스키마 설계부터 배포, 운영까지.</li>
+                                    <li><b>위변조 방지 성적서</b> &mdash; 6단계 등급 자동 판정, HMAC 서명, QR 진위확인.</li>
+                                    <li><b>측정 에이전트</b> &mdash; Windows 서비스(C++/Python, MSI), ROS 2 로봇용 ARM 이식과 MQTT 텔레메트리.</li>
+                                    <li><b>성과</b> &mdash; API 응답 1.4초 &rarr; 수십 ms, YOLO 부하 실험으로 제어 지연 약 120ms 유지 검증.</li>
+                                </ul>
+
+                                <div class="tags">
+                                    <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">ROS 2</span><span class="tag">MQTT</span>
+                                </div>
+                            </article>
+
+                            <article class="card project">
+                                <div class="proj-head">
+                                    <h3 class="proj-name">RS</h3>
+                                    <span class="badge">discontinued</span>
+                                </div>
+                                <p class="sub">
+                                    <span class="en">Dec 2025, internal project during internship at Soulphos Corp.</span>
+                                    <span class="ko">2025.12, 솔포스(주) 인턴 기간 사내 프로젝트</span>
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">Unity</span><span class="tag">ROS 2</span><span class="tag">C#</span><span class="tag">Python</span>
+                                </div>
+                            </article>
+
+                            <article class="card project">
+                                <div class="proj-head">
+                                    <h3 class="proj-name">homeserver</h3>
+                                    <span class="badge">personal</span>
+                                </div>
+                                <p class="desc">
+                                    <span class="en">Self-hosted server on a spare PC, reachable over Tailscale. Pushes Android notifications to iPhone and Apple Watch, with replies, memos and briefings.</span>
+                                    <span class="ko">남는 PC에 Tailscale로 운영하는 개인 서버. 갤럭시 알림을 아이폰과 애플워치로 푸시하고 답장, 메모, 브리핑 제공.</span>
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Web Push</span><span class="tag">WebSocket</span><span class="tag">Caddy</span><span class="tag">Tailscale</span><span class="tag">Go</span>
+                                </div>
+                            </article>
+
+                            <article class="card project">
+                                <div class="proj-head">
+                                    <h3 class="proj-name">NotifyBridge</h3>
+                                    <span class="badge">personal</span>
+                                </div>
+                                <p class="desc">
+                                    <span class="en">Android app that forwards notifications to homeserver and sends KakaoTalk/SMS replies.</span>
+                                    <span class="ko">갤럭시 알림을 홈서버로 전달하고 카카오톡, 문자 답장을 보내는 안드로이드 앱.</span>
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Gradle</span>
+                                </div>
+                            </article>
+
+                            <article class="card project">
+                                <div class="proj-head">
+                                    <h3 class="proj-name">maknaebot</h3>
+                                    <span class="badge">personal</span>
+                                </div>
+                                <p class="desc">
+                                    <span class="en">YouTube music bot for a friends&#39; Discord server: KO/EN slash commands, button panel, playlists.</span>
+                                    <span class="ko">친구들과 쓰는 디스코드 노래봇. 한/영 슬래시 명령, 버튼 패널, 재생목록.</span>
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">Python</span><span class="tag">discord.py</span><span class="tag">yt-dlp</span>
+                                </div>
+                            </article>
+
+                        </div>
+                    </div>
+                </section>
+
+                <footer>
+                    <p class="copy">&copy; 2026 Sang-yeop. All rights reserved.</p>
+                </footer>
             </div>
         </div>
-        <button id="aboutToggle" onclick="toggleAbout()"
-            class="mt-4 px-3 py-1 bg-gray-900/50 text-gray-300 rounded border border-gray-700 hover:bg-gray-800">More</button>
-    </section>
+    </main>
 
-    <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6 flex items-center">
-            <span class="w-1 h-7 bg-white mr-3 rounded-full"></span>
-            Awards
-        </h2>
-        <div class="bg-gray-900/50 p-8 rounded-2xl border border-gray-700">
-            <h3 class="text-lg font-bold text-white group relative mb-2">
-                인기상
-                <span
-                    class="absolute bottom-full left-0 mb-1 px-2 py-1 text-xs text-black bg-white rounded opacity-0 group-hover:opacity-100 transition">
-                    Popularity Award
-                </span>
-            </h3>
-            <p class="text-gray-400 group relative mb-1">
-                2025 SW중심대학 우수작품경진대회
-                <span
-                    class="absolute bottom-full left-0 mb-1 px-2 py-1 text-xs text-black bg-white rounded opacity-0 group-hover:opacity-100 transition">
-                    2025 SW Center University Excellence Project Competition
-                </span>
-            </p>
-            <p class="text-gray-400"> <a class="text-blue-400 underline hover:text-blue-300"
-                    href="https://github.com/knupp7/backend-ai-interview" target="_blank"
-                    rel="noopener noreferrer">Duri-Intern</a>, AI interview simulator </p>
-            <p class="text-xs text-gray-500 mt-2">
-                <span class="relative underline cursor-pointer hover:text-gray-300 transition"
-                    onclick="showCertificate()" onmouseover="showThumbnail()" onmouseout="closeThumbnail()">
-                    View Certificate
-                    <span id="thumbnailPopup"
-                        class="hidden absolute top-full left-0 mt-1 w-56 bg-gray-900 p-1 rounded shadow-xl border border-gray-600 z-40">
-                        <img src="certificate.jpg" alt="Certificate Thumbnail" class="w-full h-auto rounded">
-                    </span>
-                </span>
-            </p>
-        </div>
-    </section>
-
-    <!-- image modal; on click -->
-    <div id="certModal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4"
-        onclick="closeCertificate()">
-        <div class="max-w-xl w-full bg-gray-900 p-2 rounded-lg relative" onclick="event.stopPropagation()">
-            <button onclick="closeCertificate()"
-                class="absolute -top-10 right-0 text-white text-3xl font-bold">&times;</button>
-            <img id="certImage" src="certificate.jpg" alt="Award Certificate" class="w-full h-auto rounded shadow-2xl">
+    <!-- certificate modal -->
+    <div id="certModal" class="modal hidden">
+        <div class="modal-box">
+            <button id="certClose" class="modal-close" type="button" aria-label="close">&times;</button>
+            <img src="certificate.jpg" alt="Award Certificate">
         </div>
     </div>
 
-    <script>
-        // Thumbnail pop-up; hovering
-        function showThumbnail() {
-            document.getElementById('thumbnailPopup').classList.remove('hidden');
-        }
-
-        function closeThumbnail() {
-            document.getElementById('thumbnailPopup').classList.add('hidden');
-        }
-
-        // image modal; on click
-        function showCertificate() {
-            document.getElementById('certModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden'; // scroll lock
-        }
-
-        function closeCertificate() {
-            document.getElementById('certModal').classList.add('hidden');
-            document.body.style.overflow = 'auto'; // scroll restore
-        }
-
-        // toggle all extra cards under About me
-        function toggleAbout() {
-            const highschool = document.getElementById('highschoolInfo');
-            const extra = document.getElementById('extraInfo');
-            const btn = document.getElementById('aboutToggle');
-            if (!highschool || !extra || !btn) return;
-            const hidden = highschool.classList.toggle('hidden');
-            extra.classList.toggle('hidden');
-            btn.textContent = hidden ? 'More' : 'Close';
-        }
-    </script>
-
-    <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6 flex items-center">
-            <span class="w-1 h-7 bg-white mr-3 rounded-full"></span>
-            Skill Stacks
-        </h2>
-        <!-- 1 line, 1 div; to add, new ".card" at ".skill-list"  -->
-        <div class="skill-list space-y-3">
-            <div class="p-6 bg-gray-900/50 rounded-2xl border border-gray-700">
-                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Languages</h3>
-                <div class="flex flex-wrap gap-2 text-xs mono">
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">C#</span>
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">Python</span>
-                </div>
-            </div>
-
-            <div class="p-6 bg-gray-900/50 rounded-2xl border border-gray-700">
-                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Tools & DevOps</h3>
-                <div class="flex flex-wrap gap-2 text-xs mono">
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">Git</span>
-                </div>
-            </div>
-
-            <div class="p-6 bg-gray-900/50 rounded-2xl border border-gray-700">
-                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Robotics & Simulation</h3>
-                <div class="flex flex-wrap gap-2 text-xs mono">
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">Unity</span>
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">ROS 2</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6 flex items-center">
-            <span class="w-1 h-7 bg-white mr-3 rounded-full"></span>
-            Projects
-        </h2>
-        <div class="grid gap-3">
-            <div class="group p-6 bg-gray-900/50 rounded-2xl border border-gray-700">
-                <h3 class="text-xl font-bold text-white mb-2">RS</h3>
-                <p class="text-sm text-gray-400 mb-4">Dec 2025&nbsp;~&nbsp;Present</p>
-                <p class="text-gray-400 mb-1">Private Project, Soulphos Corp.</p>
-                <div class="flex gap-2 text-xs mono">
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">Unity</span>
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">ROS 2</span>
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">C#</span>
-                    <span class="px-3 py-1 bg-gray-800 rounded border border-gray-600 text-gray-200">Python</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="text-center text-gray-500 text-sm mt-24">
-        <p>© 2026 Sang-yeop. All rights reserved.</p>
-    </footer>
+    <script src="./script.js"></script>
 </body>
 
 </html>
