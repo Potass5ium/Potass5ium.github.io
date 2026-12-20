@@ -15,7 +15,11 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    /* keep the scrollbar's space even when the modal locks scrolling, so the page doesn't shift sideways */
+    scrollbar-gutter: stable;
+}
 
 body {
     margin: 0;
